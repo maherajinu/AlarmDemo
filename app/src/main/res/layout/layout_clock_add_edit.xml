@@ -29,6 +29,7 @@
                 android:layout_height="wrap_content"
                 android:layout_gravity="end|center_vertical"
                 android:layout_marginEnd="@dimen/_12sdp"
+                android:fontFamily="sans-serif-medium"
                 android:text="@string/str_clock_save"
                 app:icon="@drawable/res_ic_check"
                 app:iconGravity="textStart" />
@@ -47,6 +48,7 @@
             android:orientation="vertical"
             android:padding="@dimen/_16sdp">
 
+            <!-- Hero Interactive Time Picker Card -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardTimePicker"
                 android:layout_width="match_parent"
@@ -54,7 +56,7 @@
                 android:clickable="true"
                 android:focusable="true"
                 app:cardBackgroundColor="?attr/colorPrimaryContainer"
-                app:cardCornerRadius="@dimen/_16sdp"
+                app:cardCornerRadius="@dimen/_20sdp"
                 app:cardElevation="0dp"
                 app:strokeWidth="0dp">
 
@@ -78,7 +80,7 @@
                             android:layout_height="wrap_content"
                             android:fontFamily="sans-serif-light"
                             android:textColor="?attr/colorOnPrimaryContainer"
-                            android:textSize="@dimen/_48ssp"
+                            android:textSize="@dimen/_52ssp"
                             android:textStyle="bold"
                             tools:text="07:30" />
 
@@ -87,28 +89,33 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="@dimen/_8sdp"
-                            android:fontFamily="sans-serif-medium"
-                            android:textColor="?attr/colorOnPrimaryContainer"
-                            android:textSize="@dimen/_16ssp"
+                            android:fontFamily="sans-serif-bold"
+                            android:textColor="?attr/colorPrimary"
+                            android:textSize="@dimen/_18ssp"
                             tools:text="AM" />
                     </LinearLayout>
 
+                    <!-- Real-time Countdown Badge -->
                     <TextView
                         android:id="@+id/tvCountdownPreview"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/_6sdp"
+                        android:layout_marginTop="@dimen/_8sdp"
+                        android:background="@drawable/res_bg_countdown_badge"
                         android:fontFamily="sans-serif-medium"
+                        android:paddingHorizontal="@dimen/_12sdp"
+                        android:paddingVertical="@dimen/_4sdp"
                         android:textColor="?attr/colorPrimary"
                         android:textSize="@dimen/_12ssp"
                         tools:text="Alarm in 8 hours 25 minutes" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
+            <!-- Repeat Days Section -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/_16sdp"
+                android:layout_marginTop="@dimen/_14sdp"
                 app:cardBackgroundColor="?attr/colorSurface"
                 app:cardCornerRadius="@dimen/_16sdp"
                 app:cardElevation="0dp"
@@ -127,7 +134,7 @@
                         android:fontFamily="sans-serif-medium"
                         android:text="@string/str_clock_repeat"
                         android:textColor="?attr/colorOnSurface"
-                        android:textSize="@dimen/_13ssp" />
+                        android:textSize="@dimen/_14ssp" />
 
                     <TextView
                         android:id="@+id/tvRepeatSummary"
@@ -138,6 +145,7 @@
                         android:textSize="@dimen/_11ssp"
                         tools:text="Mon - Fri" />
 
+                    <!-- Weekday Circular Selector Buttons -->
                     <LinearLayout
                         android:id="@+id/layoutDays"
                         android:layout_width="match_parent"
@@ -247,6 +255,7 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
+            <!-- Date Picker Card -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -305,10 +314,12 @@
                         style="@style/Widget.Material3.Button.TextButton"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-medium"
                         android:text="Select" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
+            <!-- Label Text Input Card -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -342,7 +353,9 @@
                         app:boxCornerRadiusBottomStart="@dimen/_12sdp"
                         app:boxCornerRadiusTopEnd="@dimen/_12sdp"
                         app:boxCornerRadiusTopStart="@dimen/_12sdp"
-                        app:hintEnabled="false">
+                        app:hintEnabled="false"
+                        app:startIconDrawable="@drawable/res_ic_edit"
+                        app:startIconTint="?attr/colorPrimary">
 
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/etTitle"
@@ -357,6 +370,7 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
+            <!-- Snooze Duration Chip Selection Card -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -394,7 +408,8 @@
                             style="@style/Widget.Material3.Chip.Filter"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="@string/str_clock_min_5" />
+                            android:text="@string/str_clock_min_5"
+                            app:chipCornerRadius="@dimen/_12sdp" />
 
                         <com.google.android.material.chip.Chip
                             android:id="@+id/chipSnooze10"
@@ -402,25 +417,29 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:checked="true"
-                            android:text="@string/str_clock_min_10" />
+                            android:text="@string/str_clock_min_10"
+                            app:chipCornerRadius="@dimen/_12sdp" />
 
                         <com.google.android.material.chip.Chip
                             android:id="@+id/chipSnooze15"
                             style="@style/Widget.Material3.Chip.Filter"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="@string/str_clock_min_15" />
+                            android:text="@string/str_clock_min_15"
+                            app:chipCornerRadius="@dimen/_12sdp" />
 
                         <com.google.android.material.chip.Chip
                             android:id="@+id/chipSnooze30"
                             style="@style/Widget.Material3.Chip.Filter"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="@string/str_clock_min_30" />
+                            android:text="@string/str_clock_min_30"
+                            app:chipCornerRadius="@dimen/_12sdp" />
                     </com.google.android.material.chip.ChipGroup>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
+            <!-- Vibrate and Enable Switch Toggles -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -506,6 +525,7 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
+            <!-- Delete Button -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnDelete"
                 style="@style/Widget.Material3.Button.OutlinedButton"
@@ -513,6 +533,7 @@
                 android:layout_height="@dimen/_48sdp"
                 android:layout_marginTop="@dimen/_24sdp"
                 android:layout_marginBottom="@dimen/_16sdp"
+                android:fontFamily="sans-serif-medium"
                 android:text="@string/str_clock_delete"
                 android:textColor="@color/clr_danger_rose"
                 android:visibility="gone"

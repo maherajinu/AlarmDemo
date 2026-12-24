@@ -22,12 +22,13 @@
             app:titleTextAppearance="@style/TextAppearance.Material3.TitleLarge"
             app:titleTextColor="?attr/colorOnSurface" />
 
+        <!-- Filter Chips: All vs Favorites -->
         <com.google.android.material.chip.ChipGroup
             android:id="@+id/chipGroupFilter"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:paddingHorizontal="@dimen/_16sdp"
-            android:paddingBottom="@dimen/_8sdp"
+            android:paddingBottom="@dimen/_10sdp"
             app:selectionRequired="true"
             app:singleSelection="true">
 
@@ -37,7 +38,8 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:checked="true"
-                android:text="@string/str_clock_filter_all" />
+                android:text="@string/str_clock_filter_all"
+                app:chipCornerRadius="@dimen/_16sdp" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipFilterFavorites"
@@ -45,74 +47,165 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/str_clock_filter_favorites"
+                app:chipCornerRadius="@dimen/_16sdp"
                 app:chipIcon="@drawable/res_ic_star_filled"
                 app:chipIconTint="@color/clr_accent_amber" />
         </com.google.android.material.chip.ChipGroup>
     </com.google.android.material.appbar.AppBarLayout>
 
-    <FrameLayout
+    <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:fillViewport="true"
         app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/rvAlarms"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:clipToPadding="false"
-            android:paddingTop="@dimen/_6sdp"
-            android:paddingBottom="@dimen/_80sdp"
-            tools:listitem="@layout/layout_clock_item" />
-
         <LinearLayout
-            android:id="@+id/layoutEmptyState"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:gravity="center"
+            android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="@dimen/_32sdp"
-            android:visibility="gone"
-            tools:visibility="visible">
+            android:paddingBottom="@dimen/_80sdp">
 
-            <ImageView
-                android:layout_width="@dimen/_72sdp"
-                android:layout_height="@dimen/_72sdp"
-                android:background="@drawable/res_bg_day_chip_selector"
-                android:backgroundTint="?attr/colorPrimaryContainer"
-                android:contentDescription="@string/str_clock_empty_title"
-                android:padding="@dimen/_16sdp"
-                android:src="@drawable/res_ic_alarm_off"
-                app:tint="?attr/colorPrimary" />
-
-            <TextView
-                android:layout_width="wrap_content"
+            <!-- Hero Live Clock Header Card -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardHeroClock"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/_20sdp"
-                android:fontFamily="sans-serif-bold"
-                android:text="@string/str_clock_empty_title"
-                android:textColor="?attr/colorOnSurface"
-                android:textSize="@dimen/_16ssp" />
+                android:layout_marginHorizontal="@dimen/_16sdp"
+                android:layout_marginTop="@dimen/_12sdp"
+                android:layout_marginBottom="@dimen/_8sdp"
+                app:cardBackgroundColor="?attr/colorPrimaryContainer"
+                app:cardCornerRadius="@dimen/_20sdp"
+                app:cardElevation="0dp"
+                app:strokeWidth="0dp">
 
-            <TextView
-                android:layout_width="wrap_content"
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="@dimen/_20sdp">
+
+                    <!-- Live Digital Clock Display -->
+                    <TextClock
+                        android:id="@+id/clockHeroTime"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-light"
+                        android:format12Hour="hh:mm"
+                        android:format24Hour="HH:mm"
+                        android:textColor="?attr/colorOnPrimaryContainer"
+                        android:textSize="@dimen/_44ssp"
+                        android:textStyle="bold"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        tools:text="08:45" />
+
+                    <TextClock
+                        android:id="@+id/clockHeroAmPm"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_6sdp"
+                        android:fontFamily="sans-serif-medium"
+                        android:format12Hour="a"
+                        android:format24Hour=""
+                        android:textColor="?attr/colorPrimary"
+                        android:textSize="@dimen/_16ssp"
+                        app:layout_constraintBaseline_toBaselineOf="@id/clockHeroTime"
+                        app:layout_constraintStart_toEndOf="@id/clockHeroTime"
+                        tools:text="AM" />
+
+                    <!-- Live Date Display -->
+                    <TextClock
+                        android:id="@+id/clockHeroDate"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_4sdp"
+                        android:fontFamily="sans-serif-medium"
+                        android:format12Hour="EEEE, MMMM d"
+                        android:format24Hour="EEEE, MMMM d"
+                        android:textColor="?attr/colorOnSurfaceVariant"
+                        android:textSize="@dimen/_12ssp"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/clockHeroTime"
+                        tools:text="Monday, October 28" />
+
+                    <!-- Clock Icon Decorative Badge -->
+                    <ImageView
+                        android:layout_width="@dimen/_48sdp"
+                        android:layout_height="@dimen/_48sdp"
+                        android:contentDescription="@string/str_clock_app_name"
+                        android:src="@drawable/res_ic_alarm"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:tint="?attr/colorPrimary" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- RecyclerView for Alarms -->
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvAlarms"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/_8sdp"
+                android:clipToPadding="false"
+                android:nestedScrollingEnabled="false"
+                android:paddingTop="@dimen/_4sdp"
+                tools:listitem="@layout/layout_clock_item" />
+
+            <!-- Empty State Container -->
+            <LinearLayout
+                android:id="@+id/layoutEmptyState"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
                 android:gravity="center"
-                android:text="@string/str_clock_empty_subtitle"
-                android:textColor="?attr/colorOnSurfaceVariant"
-                android:textSize="@dimen/_12ssp" />
-        </LinearLayout>
-    </FrameLayout>
+                android:orientation="vertical"
+                android:padding="@dimen/_32sdp"
+                android:visibility="gone"
+                tools:visibility="visible">
 
-    <com.google.android.material.floatingactionbutton.FloatingActionButton
+                <ImageView
+                    android:layout_width="@dimen/_80sdp"
+                    android:layout_height="@dimen/_80sdp"
+                    android:background="@drawable/res_bg_countdown_badge"
+                    android:backgroundTint="?attr/colorPrimaryContainer"
+                    android:contentDescription="@string/str_clock_empty_title"
+                    android:padding="@dimen/_20sdp"
+                    android:src="@drawable/res_ic_alarm_off"
+                    app:tint="?attr/colorPrimary" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_20sdp"
+                    android:fontFamily="sans-serif-bold"
+                    android:text="@string/str_clock_empty_title"
+                    android:textColor="?attr/colorOnSurface"
+                    android:textSize="@dimen/_16ssp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_8sdp"
+                    android:gravity="center"
+                    android:text="@string/str_clock_empty_subtitle"
+                    android:textColor="?attr/colorOnSurfaceVariant"
+                    android:textSize="@dimen/_12ssp" />
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- Floating Action Button -->
+    <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
         android:id="@+id/fabAddAlarm"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom|end"
         android:layout_margin="@dimen/_20sdp"
         android:contentDescription="@string/str_clock_new_alarm"
-        android:src="@drawable/res_ic_add"
+        android:fontFamily="sans-serif-medium"
+        android:text="@string/str_clock_new_alarm"
+        android:textColor="@color/clr_white"
         app:backgroundTint="?attr/colorPrimary"
-        app:tint="@color/clr_white" />
+        app:icon="@drawable/res_ic_add"
+        app:iconTint="@color/clr_white" />
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

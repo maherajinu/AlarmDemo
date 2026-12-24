@@ -107,10 +107,10 @@ class ClockRingActivity : AppCompatActivity() {
 
     private fun startPulseAnimation() {
         pulseAnimator = ObjectAnimator.ofPropertyValuesHolder(
-            binding.ivAlarmIcon,
+            binding.cardAlarmIconContainer,
             PropertyValuesHolder.ofFloat(View.SCALE_X, 1.0f, 1.15f, 1.0f),
             PropertyValuesHolder.ofFloat(View.SCALE_Y, 1.0f, 1.15f, 1.0f),
-            PropertyValuesHolder.ofFloat(View.ALPHA, 0.8f, 1.0f, 0.8f)
+            PropertyValuesHolder.ofFloat(View.ALPHA, 0.85f, 1.0f, 0.85f)
         ).apply {
             duration = 1200
             repeatCount = ObjectAnimator.INFINITE
