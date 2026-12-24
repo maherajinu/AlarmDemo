@@ -9,7 +9,5 @@
         <item name="colorOnSurface">@color/clr_text_primary_dark</item>
         <item name="colorSurfaceVariant">@color/clr_surface_variant_dark</item>
         <item name="colorOnSurfaceVariant">@color/clr_text_secondary_dark</item>
-        <item name="android:statusBarColor">@color/clr_surface_dark</item>
-        <item name="android:windowLightStatusBar">false</item>
     </style>
 </resources>

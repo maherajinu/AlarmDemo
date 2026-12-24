@@ -9,46 +9,31 @@
     android:keepScreenOn="true"
     android:padding="@dimen/_24sdp">
 
-    <!-- Glowing Alarm Icon Circle Container -->
-    <com.google.android.material.card.MaterialCardView
-        android:id="@+id/cardAlarmIconContainer"
-        android:layout_width="@dimen/_80sdp"
-        android:layout_height="@dimen/_80sdp"
+    <ImageView
+        android:id="@+id/ivAlarmIcon"
+        android:layout_width="@dimen/_64sdp"
+        android:layout_height="@dimen/_64sdp"
         android:layout_marginTop="@dimen/_40sdp"
-        app:cardBackgroundColor="#1E1B4B"
-        app:cardCornerRadius="@dimen/_40sdp"
-        app:cardElevation="8dp"
+        android:contentDescription="@string/str_clock_ringing"
+        android:src="@drawable/res_ic_alarm"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:strokeColor="@color/clr_primary_indigo_light"
-        app:strokeWidth="2dp">
-
-        <ImageView
-            android:id="@+id/ivAlarmIcon"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:contentDescription="@string/str_clock_ringing"
-            android:padding="@dimen/_20sdp"
-            android:src="@drawable/res_ic_alarm"
-            app:tint="@color/clr_primary_indigo_light" />
-    </com.google.android.material.card.MaterialCardView>
+        app:tint="@color/clr_primary_indigo_light" />
 
     <TextView
         android:id="@+id/tvAlarmRingingHeader"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/_16sdp"
+        android:layout_marginTop="@dimen/_12sdp"
         android:fontFamily="sans-serif-medium"
-        android:letterSpacing="0.05"
         android:text="@string/str_clock_ringing"
         android:textColor="@color/clr_primary_indigo_light"
-        android:textSize="@dimen/_14ssp"
+        android:textSize="@dimen/_13ssp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/cardAlarmIconContainer" />
+        app:layout_constraintTop_toBottomOf="@id/ivAlarmIcon" />
 
-    <!-- Current Ringing Digital Time Display -->
     <TextView
         android:id="@+id/tvRingTime"
         android:layout_width="wrap_content"
@@ -56,27 +41,25 @@
         android:layout_marginTop="@dimen/_20sdp"
         android:fontFamily="sans-serif-light"
         android:textColor="@color/clr_white"
-        android:textSize="@dimen/_56ssp"
+        android:textSize="@dimen/_54ssp"
         android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/tvAlarmRingingHeader"
         tools:text="07:30" />
 
-    <!-- AM / PM Badge -->
     <TextView
         android:id="@+id/tvRingAmPm"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:fontFamily="sans-serif-bold"
-        android:textColor="@color/clr_primary_indigo_light"
+        android:fontFamily="sans-serif-medium"
+        android:textColor="@color/clr_text_secondary_dark"
         android:textSize="@dimen/_16ssp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/tvRingTime"
         tools:text="AM" />
 
-    <!-- Alarm Title / Label -->
     <TextView
         android:id="@+id/tvRingTitle"
         android:layout_width="0dp"
@@ -91,7 +74,6 @@
         app:layout_constraintTop_toBottomOf="@id/tvRingAmPm"
         tools:text="Morning Workout" />
 
-    <!-- Controls Container -->
     <LinearLayout
         android:id="@+id/layoutControls"
         android:layout_width="match_parent"
@@ -101,35 +83,33 @@
         android:orientation="vertical"
         app:layout_constraintBottom_toBottomOf="parent">
 
-        <!-- Snooze Button -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnSnooze"
             style="@style/Widget.Material3.Button.OutlinedButton"
             android:layout_width="match_parent"
-            android:layout_height="@dimen/_50sdp"
+            android:layout_height="@dimen/_48sdp"
             android:layout_marginBottom="@dimen/_16sdp"
             android:fontFamily="sans-serif-medium"
             android:text="@string/str_clock_snooze"
             android:textColor="@color/clr_white"
             android:textSize="@dimen/_14ssp"
-            app:cornerRadius="@dimen/_25sdp"
+            app:cornerRadius="@dimen/_24sdp"
             app:icon="@drawable/res_ic_snooze"
             app:iconGravity="textStart"
             app:iconTint="@color/clr_white"
-            app:strokeColor="@color/clr_stroke_dark"
-            app:strokeWidth="1.5dp" />
+            app:strokeColor="@color/clr_surface_variant_dark"
+            app:strokeWidth="1dp" />
 
-        <!-- Stop / Dismiss Button -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnStop"
             android:layout_width="match_parent"
-            android:layout_height="@dimen/_54sdp"
+            android:layout_height="@dimen/_52sdp"
             android:backgroundTint="@color/clr_danger_rose"
             android:fontFamily="sans-serif-bold"
             android:text="@string/str_clock_stop"
             android:textColor="@color/clr_white"
             android:textSize="@dimen/_16ssp"
-            app:cornerRadius="@dimen/_27sdp"
+            app:cornerRadius="@dimen/_26sdp"
             app:icon="@drawable/res_ic_stop"
             app:iconGravity="textStart"
             app:iconTint="@color/clr_white" />
@@ -138,7 +118,7 @@
             android:id="@+id/tvStopHint"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/_10sdp"
+            android:layout_marginTop="@dimen/_8sdp"
             android:text="@string/str_clock_stop_hint"
             android:textColor="@color/clr_text_secondary_dark"
             android:textSize="@dimen/_11ssp" />
