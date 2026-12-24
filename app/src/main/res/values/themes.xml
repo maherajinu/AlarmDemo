@@ -1,0 +1,21 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Base.Theme.ClockApp" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/clr_primary_indigo</item>
+        <item name="colorOnPrimary">@color/clr_white</item>
+        <item name="colorPrimaryContainer">@color/clr_primary_indigo_container</item>
+        <item name="colorOnPrimaryContainer">@color/clr_primary_indigo_dark</item>
+        <item name="android:windowBackground">@color/clr_bg_light</item>
+        <item name="colorSurface">@color/clr_surface_light</item>
+        <item name="colorOnSurface">@color/clr_text_primary_light</item>
+        <item name="colorSurfaceVariant">@color/clr_surface_variant_light</item>
+        <item name="colorOnSurfaceVariant">@color/clr_text_secondary_light</item>
+    </style>
+
+    <style name="Theme.ClockApp" parent="Base.Theme.ClockApp" />
+
+    <style name="Theme.ClockApp.FullScreenRing" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="android:windowBackground">@color/clr_ring_bg</item>
+        <item name="android:statusBarColor">@color/clr_ring_bg</item>
+        <item name="android:navigationBarColor">@color/clr_ring_bg</item>
+    </style>
+</resources>
